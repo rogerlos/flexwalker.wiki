@@ -49,10 +49,20 @@ This is structure of the HTML returned, see JSON: templates for more information
 ```php
 add_filter( 'flexwalker_navbar_tags', function( $tags_array, $template_id ) {
 
-    // Note that changes in this array should be done carefully, see JSON: templates
+    // be careful here, see JSON: templates
 
     return $tags_array;
-}, 10, 1 );
+}, 10, 2 );
+```
+### HTML Build: Opening Tag Array
+`$key` is the tag's key within `$this->cfg['tags']`.
+```php
+add_filter( 'flexwalker_navbar_open_tag', function( $array, $key, $template_id ) {
+
+    // $array is a tag array as seen in JSON: tags
+
+    return $array;
+}, 10, 3 );
 ```
 
 ### Javascript Localization
