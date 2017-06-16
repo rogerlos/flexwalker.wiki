@@ -32,5 +32,6 @@ A template object looks like this:
 * `id` is what you use to get this template when calling `flexwalker()`
 * `depth` is the menu depth and will override other walker depth arguments
 * `struct` describes the structure around the nav menu and its position within it
+* `lvl` is an array containing 'lvl objects', described below
 
 `struct` at this level allows you to put all menu-specific HTML here, which gives you more flexibility when coding your actual templates. If you need to go back to conventional menus instead of a deeply layered Bootstrap menu, for example, you can simply change which template you're using without having to modify the code in your theme header.
