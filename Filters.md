@@ -114,7 +114,19 @@ add_filter( 'flexwalker_wrapper', function( $string ) {
     return $string;
 }, 10, 1 );
 ```
-
+### Array Sent to wp_nav_menu_args Filter
+This is how Flexwalker gets its tag information into the walker class.
+```php
+add_filter( 'flexwalker_walker_filter', function( $array ) {
+    // $array:
+    // [
+    //    'flextags' => [],
+    //    'flextemp' => [],
+    //    'nid'      => '',
+    // ]
+    return $array;
+}, 10, 1 );
+```
 ### Javascript Localization
 Filter the array of data which is being made available to `flexwalker.js`. Note that arbitrarily changing the structure or keys will probably break things.
 ```php
