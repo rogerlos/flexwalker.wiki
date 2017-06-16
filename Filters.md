@@ -184,9 +184,9 @@ add_filter( 'flexwalker_walker_open_html', function( $string, $key, $topkey ) {
 ### Accumulated HTML 
 Called at the end of the internal `build tags` call.
 ```php
-add_filter( 'flexwalker_walker_build_tags_html', function( $string, $tags_args_array ) {
+add_filter( 'flexwalker_walker_build_tags_html', function( $string, $args_array ) {
 
-    // $tags_args_array, as filtered above
+    // $args_array, as filtered above
 
     return $string;
 }, 10, 2 );
