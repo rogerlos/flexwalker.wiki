@@ -143,3 +143,10 @@ add_filter( 'flexwalker_localize', function( $array ) {
     return $array;
 }, 10, 1 );
 ```
+
+## Within Flexwalker_Walker Class
+
+Note that these regular WP filters are still available within this class: 
+* `nav_menu_css_class` (within `start_el`)
+* `nav_menu_item_id` (`start_el`)
+* `the_title` (`start_el`)
