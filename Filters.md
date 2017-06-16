@@ -35,7 +35,15 @@ add_filter( 'flexwalker_menu_template', function( $array ) {
     return $array;
 }, 10, 1 );
 ```
+### Menu ID
+Flexwalker by default generates a random ID to assign to the menu.
+```php
+add_filter( 'flexwalker_menu_id', function( $string ) {
 
+    // change to your own value.
+    return 'myniftyid';
+}, 10, 1 );
+```
 ### Javascript Localization
 Filter the array of data which is being made available to `flexwalker.js`. Note that arbitrarily changing the structure or keys will probably break things.
 ```php
