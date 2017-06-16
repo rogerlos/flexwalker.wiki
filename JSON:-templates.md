@@ -17,5 +17,6 @@ Turns into this code
     <!-- returned menu from Flexwalker_Walker -->
 </nav>
 ```
+Note that within the `lvl` objects, there are opening and close structs for 'lvl' and 'el'. See below for an explanation of how they work.
 
 ## Template Object
