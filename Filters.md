@@ -99,6 +99,20 @@ add_filter( 'flexwalker_get_walker', function( $array ) {
     return $array;
 }, 10, 1 );
 ```
+### Nav Menu Wrapper Tag
+Flexwalker looks for a tag with the `id` of 'menu', and this will be empty otherwise.
+```php
+add_filter( 'flexwalker_wrapper_tag', function( $string ) {
+    return $string;
+}, 10, 1 );
+```
+### Nav Menu Wrapper HTML
+Specifically the `sprint` string sent as the `items_wrap` argument
+```php
+add_filter( 'flexwalker_wrapper', function( $string ) {
+    return $string;
+}, 10, 1 );
+```
 
 ### Javascript Localization
 Filter the array of data which is being made available to `flexwalker.js`. Note that arbitrarily changing the structure or keys will probably break things.
