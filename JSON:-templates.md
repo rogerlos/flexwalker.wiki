@@ -35,3 +35,25 @@ A template object looks like this:
 * `lvl` is an array containing 'lvl objects', described below
 
 `struct` at this level allows you to put all menu-specific HTML here, which gives you more flexibility when coding your actual templates. If you need to go back to conventional menus instead of a deeply layered Bootstrap menu, for example, you can simply change which template you're using without having to modify the code in your theme header.
+
+## lvl Object
+
+The `lvl` array tells Flexwalker what to build as it steps through your navigation menu via lvl objects. These objects have the following structure:
+
+```JSON
+{
+    "check": {
+        "depth": 0,
+        "children": false,
+        "final": false
+    },
+    "struct": {
+        "lvlo": "",
+        "lvlc": "",
+        "open": "",
+        "close": "",
+        "item": "item",
+        "link": "a"
+    }
+}
+```
