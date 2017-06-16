@@ -69,4 +69,4 @@ The `lvl` array tells Flexwalker what to build as it steps through your navigati
     * `item` is the id of the tag used for the item, it does not need to be closed
     * `link` is the id of the tag used to link the item, it does not need to be closed
 
-You may have as many checks as you like, and as many templates as you want. Note again that Flexwalker stops once the `check` rules evaluate to true, so there's a practical limit.
+You may have as many `lvl` objects within a template as you like. Note again that Flexwalker stops once the `check` rules evaluate to true, so there's a practical limit.
