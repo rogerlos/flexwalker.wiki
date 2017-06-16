@@ -1,14 +1,24 @@
 The following filters are accessible via `add_filter()`. Included are sample closures, with comments
 
-## Within Walker Class
+## Within Flexwalker Class
 
 Configuration and HTML construction outside of the actual WordPress Menu.
 
-### Menu: Append Numeric?
-When merging `$args` and `$this->cfg`, append (true) or overwrite (false) array values which have a numeric key?
+### Menu Arguments: Append Numeric?
+When merging `$args` and `$this->cfg`, append (`true`) or overwrite (`false`) array values which have a numeric key?
 ```php
 add_filter( 'flexwalker_menu_numeric', function( $bool ) {
-    return $bool;
+    // always append
+    return TRUE;
+}, 10, 1 );
+```
+### Menu Arguments: Values
+The merged array of arguments being used by Flexwalker.
+```php
+add_filter( 'flexwalker_menu_args', function( $array ) {
+    // change walker container_id argument
+    $array['walker']['container_id'] = 'mynewid';
+    return $array;
 }, 10, 1 );
 ```
 
