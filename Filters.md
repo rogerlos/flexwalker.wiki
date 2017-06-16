@@ -77,7 +77,8 @@ add_filter( 'flexwalker_navbar_open_html', function( $string, $key, $template_id
     return $string;
 }, 10, 3 );
 ```
-### HTML Build: Entire returned HTML String
+### Finished Menu HTML
+This is the completely rendered HTML string.
 ```php
 add_filter( 'flexwalker_navbar_html', function( $string, $template_id ) {
 
@@ -87,6 +88,18 @@ add_filter( 'flexwalker_navbar_html', function( $string, $template_id ) {
     return $string;
 }, 10, 2 );
 ```
+### Nav Menu Arguments
+The arguments sent to wp_nav_menu.
+```php
+add_filter( 'flexwalker_get_walker', function( $array ) {
+
+    // change menu_class
+    $array['menu_class'] = 'my-menu-class';
+
+    return $array;
+}, 10, 1 );
+```
+
 ### Javascript Localization
 Filter the array of data which is being made available to `flexwalker.js`. Note that arbitrarily changing the structure or keys will probably break things.
 ```php
