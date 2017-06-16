@@ -62,9 +62,9 @@ The `lvl` array tells Flexwalker what to build as it steps through your navigati
     * `children` is whether this item has children
     * `final` when set to `true` tells Flexwalker whether to evaluate `depth` as `===` (false) or `>=` (true)
 * `struct` is an array which contains strings similar to those explained above:
-    * `lvlo` is the tag structure to use when opening a new level containing items which match this. See note below, though, this can be confusing!
+    * `lvlo` is the tag structure to use when opening a new level containing _the children_ of this item.
     * `lvlc` is the tag structure to use when closing the level opened above. These two must balance (all tags opened are closed if you combine the two strings)
-    * `open` are tags _before_ each item which are not the `item` or `link` tag
-    * `close` are tags _after_ each item, they must balance `open`
+    * `open` are tags _before_ this item _and its children_
+    * `close` are tags _after_ this item, they must balance `open`
     * `item` is the id of the tag used for the item, it does not need to be closed
     * `link` is the id of the tag used to link the item
