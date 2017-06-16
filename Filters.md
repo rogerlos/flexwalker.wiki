@@ -103,6 +103,7 @@ add_filter( 'flexwalker_get_walker', function( $array ) {
 Flexwalker looks for a tag with the `id` of 'menu', and this will be empty otherwise.
 ```php
 add_filter( 'flexwalker_wrapper_tag', function( $string ) {
+    // should be an un-bracketed tag, like 'div' or 'p'
     return $string;
 }, 10, 1 );
 ```
