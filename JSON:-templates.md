@@ -57,7 +57,7 @@ The `lvl` array tells Flexwalker what to build as it steps through your navigati
     }
 }
 ```
-* `check` is an array of things to check to see whether to apply this rule. Flexwalker will stop checking when it finds a rule that evaluates to true:
+* `check` is a set of rules for Flexwalker to check to see if it should apply the `struct` array. Flexwalker will stop checking when `depth` and `children` both evaluate to true:
     * `depth` is the current menu depth
     * `children` is whether this item has children
     * `final` when set to `true` tells Flexwalker whether to evaluate `depth` as `===` (`false`) or `>=` (true)
