@@ -5,7 +5,14 @@ Quick notes:
 
 ## Top Level Properties
 
-### `use` _string_
+### use
+_string_  
 Set to `false` to prevent flexwalker.js from being enqueued.
 
+### debounce
+_number_
+Time in miliseconds to wait before doing the resize functions
+
 ### js
+_array_  
+Put handles to other JS scripts in here to require them to load before this script does
