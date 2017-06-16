@@ -1,6 +1,19 @@
 The following filters are accessible via `add_filter()`. Included are sample closures, with comments
 
-## Javascript Localization
+## Within Walker Class
+
+Configuration and HTML construction outside of the actual WordPress Menu.
+
+### Menu: Append Numeric?
+When merging `$args` and `$this->cfg`, append (true) or overwrite (false) array values which have a numeric key?
+```php
+add_filter( 'flexwalker_menu_numeric', function( $bool ) {
+    return $bool;
+}, 10, 1 );
+```
+
+
+### Javascript Localization
 Filter the array of data which is being made available to `flexwalker.js`. Note that arbitrarily changing the structure or keys will probably break things.
 ```php
 /* 
