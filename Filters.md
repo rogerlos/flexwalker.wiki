@@ -81,7 +81,8 @@ add_filter( 'flexwalker_navbar_open_html', function( $string, $key, $template_id
 ```php
 add_filter( 'flexwalker_navbar_html', function( $string, $template_id ) {
 
-    // this will include the Flexwalker_Walker html output within other configured structure
+    // this will include the Flexwalker_Walker html output 
+    // within other configured structure
 
     return $string;
 }, 10, 2 );
