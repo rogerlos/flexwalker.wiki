@@ -150,3 +150,44 @@ Note that these regular WP filters are still available within this class:
 * `nav_menu_css_class` (within `start_el`)
 * `nav_menu_item_id` (`start_el`)
 * `the_title` (`start_el`)
+
+### Walker: Build Tags Argument
+Build tags is called by both `el` and `lvl` methods within the walker class.
+```php
+add_filter( 'flexwalker_walker_build_tags_arguments', function( $array ) {
+    // 'key': (string) 'open', 'close'
+    // 'topkey': (string) indicator of top-level item this is, or is child of
+    // 'struct': (string) corresponds to 'struct' property within 'check'
+    // 'tags': (array) tags extracted from 'struct'
+    return $array;
+}, 10, 1 );
+```
+
+### Walker: Opening or Closing Tag Array
+Same functionality as seen in HTML, above. $topkey is an internal walker property corresponding to the top-level nav item position this is or is a child of.
+```php
+add_filter( 'flexwalker_walker_open_tag', function( $array, $key, $topkey ) {
+    return $array;
+}, 10, 3 );
+```
+### Walker: Opening or Closing Tag HTML
+```php
+// $key is the numeric key corresponding to the array shown in the previous filter
+add_filter( 'flexwalker_walker_open_html', function( $string, $key, $topkey ) {
+
+    // $array is a tag array as seen in JSON: tags
+    // $string will include any content configured within the tag array
+
+    return $string;
+}, 10, 3 );
+```
+### Accumulated HTML 
+Called at the end of the internal `build tags` call.
+```php
+add_filter( 'flexwalker_walker_build_tags_html', function( $string, $tags_args_array ) {
+
+    // $tags_args_array, as filtered above
+
+    return $string;
+}, 10, 2 );
+```
