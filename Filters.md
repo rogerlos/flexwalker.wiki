@@ -54,9 +54,10 @@ add_filter( 'flexwalker_navbar_tags', function( $tags_array, $template_id ) {
     return $tags_array;
 }, 10, 2 );
 ```
-### HTML Build: Opening Tag Array
-`$key` is the tag's key within `$this->cfg['tags']`.
+### HTML Build: Opening or Closing Tag Array
+Use 'close' instead of 'open' within the filter name to get the same information for the closing tag.
 ```php
+// $key is the numeric key corresponding to the array shown in the previous filter
 add_filter( 'flexwalker_navbar_open_tag', function( $array, $key, $template_id ) {
 
     // $array is a tag array as seen in JSON: tags
