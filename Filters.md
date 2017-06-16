@@ -24,7 +24,17 @@ add_filter( 'flexwalker_menu_args', function( $array ) {
     return $array;
 }, 10, 1 );
 ```
+### Menu Structure: Template
+The template being used by Flexwalker. Note, this needs to be in the 'template' format, see JSON: templates. If it's empty, Flexwalker will return nothing.
+```php
+add_filter( 'flexwalker_menu_template', function( $array ) {
 
+    // change depth
+    $array['depth'] = 1;
+
+    return $array;
+}, 10, 1 );
+```
 
 ### Javascript Localization
 Filter the array of data which is being made available to `flexwalker.js`. Note that arbitrarily changing the structure or keys will probably break things.
