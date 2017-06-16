@@ -22,7 +22,7 @@ if ( function_exists('flexwalker') ) {
 ```
 Flexwalker does the following:
 
-* Passed arguments are recursively merged with the initial configuration
+* Passed arguments are recursively merged with the initial configuration (note Flexwalker does not throw out "alien" keys, so it's possible to pass in data with your own keys and use tokens to reference them, see tokens page)
 * `Walker_Nav_Menu` is passed, via filter:
     * The template defined within `templates.json` and identified with the `template` argument
     * The tags defined within `tags.json`
