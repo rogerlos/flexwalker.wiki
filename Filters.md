@@ -8,6 +8,7 @@ Configuration and HTML construction outside of the actual WordPress Menu.
 When merging `$args` and `$this->cfg`, append (`true`) or overwrite (`false`) array values which have a numeric key?
 ```php
 add_filter( 'flexwalker_menu_numeric', function( $bool ) {
+
     // always append
     return TRUE;
 }, 10, 1 );
@@ -16,8 +17,10 @@ add_filter( 'flexwalker_menu_numeric', function( $bool ) {
 The merged array of arguments being used by Flexwalker.
 ```php
 add_filter( 'flexwalker_menu_args', function( $array ) {
+
     // change walker container_id argument
     $array['walker']['container_id'] = 'mynewid';
+
     return $array;
 }, 10, 1 );
 ```
