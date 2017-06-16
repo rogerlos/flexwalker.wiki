@@ -65,7 +65,18 @@ add_filter( 'flexwalker_navbar_open_tag', function( $array, $key, $template_id )
     return $array;
 }, 10, 3 );
 ```
+### HTML Build: Opening or Closing Tag HTML
+Use 'close' instead of 'open' within the filter name to get the same information for the closing tag.
+```php
+// $key is the numeric key corresponding to the array shown in the previous filter
+add_filter( 'flexwalker_navbar_open_html', function( $string, $key, $template_id ) {
 
+    // $array is a tag array as seen in JSON: tags
+    // $string will include any content configured within the tag array
+
+    return $string;
+}, 10, 3 );
+```
 ### Javascript Localization
 Filter the array of data which is being made available to `flexwalker.js`. Note that arbitrarily changing the structure or keys will probably break things.
 ```php
