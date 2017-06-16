@@ -65,6 +65,8 @@ The `lvl` array tells Flexwalker what to build as it steps through your navigati
     * `lvlo` is the tag structure when opening a new level containing _this item's children_
     * `lvlc` must balance `lvlo` (ie, all open tags from `lvlo` must be closed)
     * `open` are tags _before this item and its children_
-    * `close` must balance `open`; tags opened and closed here will be after the `lvlc` tags
+    * `close` must balance `open`; will be after the `lvlc` tags
     * `item` is the id of the tag used for the item, it does not need to be closed
     * `link` is the id of the tag used to link the item, it does not need to be closed
+
+You may have as many checks as you like, and as many templates as you want. Note again that Flexwalker stops once the `check` rules evaluate to true, so there's a practical limit.
