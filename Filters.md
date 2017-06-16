@@ -77,6 +77,15 @@ add_filter( 'flexwalker_navbar_open_html', function( $string, $key, $template_id
     return $string;
 }, 10, 3 );
 ```
+### HTML Build: Entire returned HTML String
+```php
+add_filter( 'flexwalker_navbar_html', function( $string, $template_id ) {
+
+    // this will include the Flexwalker_Walker html output within other configured structure
+
+    return $string;
+}, 10, 2 );
+```
 ### Javascript Localization
 Filter the array of data which is being made available to `flexwalker.js`. Note that arbitrarily changing the structure or keys will probably break things.
 ```php
