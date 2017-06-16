@@ -44,6 +44,17 @@ add_filter( 'flexwalker_menu_id', function( $string ) {
     return 'myniftyid';
 }, 10, 1 );
 ```
+### HTML: Structure Tags
+This is structure of the HTML returned, see JSON: templates for more information. There should be a special `walker` item in this array if you are actually calling a menu.
+```php
+add_filter( 'flexwalker_navbar_tags', function( $tags_array, $template_id ) {
+
+    // Note that changes in this array should be done carefully, see JSON: templates
+
+    return $tags_array;
+}, 10, 1 );
+```
+
 ### Javascript Localization
 Filter the array of data which is being made available to `flexwalker.js`. Note that arbitrarily changing the structure or keys will probably break things.
 ```php
