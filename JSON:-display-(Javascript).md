@@ -5,7 +5,7 @@ Quick notes:
 
 ## Top Level Properties
 
-### use _string_
+### `use` _string_
 Set to `false` to prevent flexwalker.js from being enqueued.
 
 ### js
