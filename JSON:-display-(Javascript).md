@@ -5,14 +5,38 @@ Quick notes:
 
 ## Top Level Properties
 
-### use
+#### use
 _string_  
 Set to `false` to prevent flexwalker.js from being enqueued.
 
-### debounce
-_number_
-Time in miliseconds to wait before doing the resize functions
+#### debounce
+_number_  
+Time in miliseconds to wait before doing the resize functions.
 
-### js
+#### js
 _array_  
-Put handles to other JS scripts in here to require them to load before this script does
+Put handles to other JS scripts in here to require them to load before this script does.
+
+#### toggle
+_string_  
+Class of the menu toggler used when menu switches from normal display to mobile display.
+
+#### dom
+_array of dom objects_  
+DOM manipulations carried out after the browser is resized.
+
+#### env
+_object_  
+Environment variables, used to determine breakpoints and add classes to objects
+
+#### toowide
+_object_  
+Tests to see if `J_measure` is too wide to fit in `J_against`, and adds a class to `J_addto` if true
+
+#### menuscreen
+_object_  
+Adds a div which can be used as a screen behind toggled menu, and how to test whether to show and hide
+
+#### forceclick
+_object_  
+Captures clicks on `J_selector` and sets the window location to the attribute specified from the child specified.
