@@ -40,3 +40,15 @@ Adds a div which can be used as a screen behind toggled menu, and how to test wh
 #### forceclick
 _object_  
 Captures clicks on `J_selector` and sets the window location to the attribute specified from the child specified.
+
+#### resizehide
+_object_  
+Contains an array of items to find and hide when screen is resizing. Not completely smooth at this point!
+
+#### togglerstateclass
+_object_  
+Adds a class describing the state of `J_toggle` to the selected items. Useful instead of hard-coded breakpoints, potentially.
+
+#### modify
+_object_  
+Run once after this JS loads, it adds new items to the DOM as configured.
