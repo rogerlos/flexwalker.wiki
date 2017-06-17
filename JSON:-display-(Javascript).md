@@ -11,7 +11,7 @@ Set to `false` to prevent flexwalker.js from being enqueued.
 
 #### debounce
 _number_  
-Time in miliseconds to wait before doing the resize functions.
+Time in miliseconds to wait before doing the resize functions. Note, this really should be a delay and not a debounce, need to check.
 
 #### js
 _array_  
