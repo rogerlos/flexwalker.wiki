@@ -14,7 +14,7 @@ Turns into this code (using the `id` as the html tag):
     <toggle>
         <toggleicon></toggleicon>
     </toggle>
-    <!-- returned menu from Flexwalker_Walker -->
+    <!-- returned menu from Flexwalker_Walker, see example below -->
 </nav>
 ```
 Note that within the `lvl` objects, there are opening and close structs for 'lvl' and 'el'. See below for an explanation of how they work.
@@ -68,5 +68,27 @@ The `lvl` array tells Flexwalker what to build as it steps through your navigati
     * `close` must balance `open`; will be after the `lvlc` tags
     * `item` is the `id` of the tag from `tags.json` used for the item, it does not need to be closed
     * `link` is the `id` of the tag from `tags.json` used to link the item, it does not need to be closed
+
+Here is a sample menu:
+
+```
+<container>                // set in walker.json
+    <menu>                 // set in walker.json
+        <level0>           // 'open' in rule at depth 0
+            <item>         // 'item' in rule at depth 0
+                <link>     // 'link' in rule at depth 0
+                </link>
+            </item>
+            <lvlo>         // 'lvlo' in rule at depth 0
+                <level1>   // 'open' in rule at depth 1
+                    ...    // you get the picture
+                </level1>  // 'close' in rule at depth 1
+                ...        // more items at depth 1
+            </lvlo>        // 'lvlc' in rule at depth 0
+        </level0>          // 'close' in rule at depth 0
+        ...                // more items at depth 0
+    </menu>
+</container>
+```
 
 You may have as many `lvl` objects within a template as you like. Note again that Flexwalker stops once the `check` rules evaluate to true, so there's a practical limit.
