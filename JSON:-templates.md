@@ -66,7 +66,7 @@ The `lvl` array tells Flexwalker what to build as it steps through your navigati
     * `lvlc` must balance `lvlo` (ie, all open tags from `lvlo` must be closed)
     * `open` are tags _before this item and its children_
     * `close` must balance `open`; will be after the `lvlc` tags
-    * `item` is the id of the tag used for the item, it does not need to be closed
-    * `link` is the id of the tag used to link the item, it does not need to be closed
+    * `item` is the `id` of the tag from `tags.json` used for the item, it does not need to be closed
+    * `link` is the `id` of the tag from `tags.json` used to link the item, it does not need to be closed
 
 You may have as many `lvl` objects within a template as you like. Note again that Flexwalker stops once the `check` rules evaluate to true, so there's a practical limit.
