@@ -4,11 +4,11 @@ This file contains an array of template objects.
 
 The 'struct' part of the template object is either a string (for the bits surrounding the menu) or a keyed-array of similar strings within one of the `lvl` objects.
 
-This string simply tells Flexwalker when to open and to close tags, using the `id` of a tag within `tags.json`. There is one reserved word, 'walker', which inserts the `wp_nav_menu` return when used in the top `struct`. Otherwise, the string is a nesting key, with '/' used to close the last opened tag. In pseudo code, using the `id` as the tag, this `struct`:
+This string simply tells Flexwalker when to open and to close tags, using the `id` of a tag within `tags.json`. There is one reserved word, 'walker', which inserts the `wp_nav_menu` return when used in the top `struct`. Otherwise, the string is a nesting key, with '/' used to close the last opened tag. In pseudo code, this `struct`:
 
 > nav toggle toggleicon / / walker /
 
-Turns into this code
+Turns into this code (using the `id` as the html tag):
 ```
 <nav>
     <toggle>
@@ -30,7 +30,7 @@ A template object looks like this:
 }
 ```
 * `id` is what you use to get this template when calling `flexwalker()`
-* `depth` is the menu depth and will override other walker depth arguments
+* `depth` is the menu depth allowed and will override other walker depth arguments
 * `struct` describes the structure around the nav menu and its position within it
 * `lvl` is an array containing 'lvl objects', described below
 
@@ -58,9 +58,9 @@ The `lvl` array tells Flexwalker what to build as it steps through your navigati
 }
 ```
 * `check` is a set of rules for Flexwalker to check to see if it should apply the `struct` array. Flexwalker will stop checking when `depth` and `children` both evaluate to true:
-    * `depth` is the current menu depth
-    * `children` is whether this item has children
-    * `final` tells Flexwalker whether to evaluate `depth` as `===` (false) or `>=` (true)
+    * `depth` is compared against the current menu depth
+    * `children` is compared to whether this item has children
+    * `final` tells Flexwalker whether to evaluate `depth` as `===` (false) or `>=` (true). For example, if `depth` is `1` and `final` is `true`, all menu depths of 1 and below will use this rule.
 * `struct` is an array which contains strings similar to those explained above:
     * `lvlo` is the tag structure when opening a new level containing _this item's children_
     * `lvlc` must balance `lvlo` (ie, all open tags from `lvlo` must be closed)
