@@ -61,7 +61,7 @@ The `lvl` array tells Flexwalker what to build as it steps through your navigati
     * `depth` is compared against the current menu depth
     * `children` is compared to whether this item has children
     * `final` tells Flexwalker whether to evaluate `depth` as `===` (false) or `>=` (true). For example, if `depth` is `1` and `final` is `true`, all menu depths of 1 and below will use this rule.
-* `struct` is an array which contains strings similar to those explained above:
+* `struct` is an array which contains 'tag' strings similar to those explained above:
     * `lvlo` is the tag structure when opening a new level containing _this item's children_
     * `lvlc` must balance `lvlo` (ie, all open tags from `lvlo` must be closed)
     * `open` are tags _before this item and its children_
