@@ -49,6 +49,6 @@ Contains an array of items to find and hide when screen is resizing. Not complet
 _object_  
 Adds a class describing the state of `J_toggle` to the selected items. Useful instead of hard-coded breakpoints, potentially.
 
-#### modify
+#### modifymenu
 _object_  
 Run once after this JS loads, it adds new items to the DOM as configured.
